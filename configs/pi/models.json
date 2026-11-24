@@ -213,6 +213,39 @@
             "supportsStrictMode": false,
             "thinkingFormat": "openai"
           }
+        },
+        {
+          "id": "Inkling-2-Mini-Unbound-oQ4e",
+          "name": "Inkling 2 Mini Unbound (oMLX)",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "minimal": "minimal",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 524288,
+          "maxTokens": 32768,
+          "compat": {
+            "supportsStore": false,
+            "supportsDeveloperRole": false,
+            "supportsReasoningEffort": true,
+            "supportsUsageInStreaming": true,
+            "supportsStrictMode": false,
+            "thinkingFormat": "openai"
+          }
         }
       ]
     }
