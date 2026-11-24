@@ -173,6 +173,48 @@
           }
         }
       ]
+    },
+    "omlx": {
+      "name": "oMLX",
+      "baseUrl": "http://127.0.0.1:18001/v1",
+      "apiKey": "!jq -r .auth.api_key ~/.omlx/settings.json",
+      "api": "openai-completions",
+      "authHeader": true,
+      "models": [
+        {
+          "id": "Inkling-2-Mini-oQ4e-mtp",
+          "name": "Inkling 2 Mini (oMLX)",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "minimal": "minimal",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 524288,
+          "maxTokens": 32768,
+          "compat": {
+            "supportsStore": false,
+            "supportsDeveloperRole": false,
+            "supportsReasoningEffort": true,
+            "supportsUsageInStreaming": true,
+            "supportsStrictMode": false,
+            "thinkingFormat": "openai"
+          }
+        }
+      ]
     }
   }
 }
