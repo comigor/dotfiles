@@ -28,6 +28,11 @@
 
 RESPECT all those rules or go to jail.
 
+## Tool use
+
+- If a Decade service denies access or reports an expired token, run `cosmo good-morning` and retry the failed request once. If access is still denied, report the error.
+- In Delta, use the embedded `browser` tool for browser interactions instead of launching Chrome. If the tool is unavailable, ask before launching an external browser.
+
 ## Subagent delegation (context hygiene)
 
 When a `.scratch/<feature>/` PRD and issues exist (Matt Pocock loop), implement
