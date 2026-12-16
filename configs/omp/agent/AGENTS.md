@@ -1,4 +1,6 @@
-@~/.agents/AGENTS.md
+## Issue implementation
+
+When `.scratch/<feature>/` contains a PRD and issues and delegation is allowed, use `tdd-worker` with absolute paths to the PRD and issue. Use `/implement-issue` for the worker → reviewer round. Keep planning, issue writing and worker reports in the main session.
 
 ## Memory
 

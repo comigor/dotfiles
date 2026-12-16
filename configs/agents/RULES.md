@@ -2,7 +2,7 @@
 
 - NEVER `git commit` or `git push` on main/master branch.
 - NEVER run git commands that can delete code (checkout, reset, clean) without explicit allowance.
-- NEVER use git worktrees. Stash untracked/staged changes instead.
+- Preserve unrelated changes, including staged and untracked files. Ask before stashing or creating another worktree.
 - NEVER use echo/cat/sed to modify existing files; use internal tools.
 - NEVER run commands on filesystem root; stay in the project folder.
 - NEVER suppress linters with comment directives (`//nolint:`); fix the root cause.

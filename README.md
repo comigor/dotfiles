@@ -48,6 +48,15 @@ Most files are **symlinked** from `$HOME` back into this repo, so edits in eithe
 | Templates | `.gitconfig`, `.extra`, `.functions` | Edit in `home/`, run `chezmoi apply` |
 | Secrets | `.secrets`, `.staging.secrets` | Bitwarden hidden fields, rendered by fnox at apply time |
 
+## Shared agent instructions
+
+Edit [`configs/agents/AGENTS.md`](configs/agents/AGENTS.md) once. OMP discovers
+`~/.agents/AGENTS.md` directly and OpenCode references it in its config. Delta,
+Zed, Codex, Gemini CLI, Claude Code and PiG use symlinks in their own rules
+locations. Pi and Pi-Bolt load it through `APPEND_SYSTEM.md` alongside their
+Pi-specific `AGENTS.md`. Cursor CLI needs `alwaysApply` front matter, so run
+`chezmoi apply ~/.cursor/rules/global.mdc` after edits to refresh its copy.
+
 ## AI agents (Pi-Bolt)
 
 [Pi-Bolt](https://github.com/opensec-git/Pi-Bolt) is Pi with an ahead-of-time
@@ -69,11 +78,10 @@ the declared packages whenever `settings.json` changes.
 Pi-Bolt installs the **JIT variant** for the platform (the install script picks
 `arm64-jit` or `x64-jit` and reinstalls if the current build is JIT-off), so
 heavy run-time extensions like `pi-lens` and `pi-fff` run fast; `pi-bolt update`
-keeps the variant. PiG and omp remain as options: `PIG_USE_PI_DIRS` points PiG at
-this shared directory (its old `configs/pig` tree was removed), and the
-`configs/omp` symlinks remain. The jev-guard plugin and its bootstrap were
-removed, as was the omp-memory dream LaunchAgent (`~/.omp-memory` data is left
-in place).
+keeps the variant. PiG builds that honor `PIG_USE_PI_DIRS` share Pi's directory;
+standalone builds use `~/.pig/agent`. The `configs/omp` symlinks remain. The
+jev-guard plugin and its bootstrap were removed, as was the omp-memory dream
+LaunchAgent (`~/.omp-memory` data is left in place).
 
 **omp-memory** (long-term memory: observes turns, dreams them into preferences,
 principles, project pages and skills, recalls them each session) runs in Pi-Bolt
