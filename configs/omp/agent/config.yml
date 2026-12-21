@@ -79,6 +79,7 @@ retry:
     plan:
       &plan
       - openrouter-half/openai/gpt-6-sol:max
+      - openrouter-half/anthropic/claude-opus-5.6:high
       - openrouter-half/anthropic/claude-opus-5.5:high
       - openrouter-half/openai/gpt-6-astra:xhigh
     slow:
